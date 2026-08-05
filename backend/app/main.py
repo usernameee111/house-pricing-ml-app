@@ -7,13 +7,11 @@ from app.core.config import settings
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # تحميل الموديل عند بداية التشغيل فقط (Startup)
     app.state.model = ModelInference(settings.MODEL_PATH)
     yield
 
 app = FastAPI(title=settings.PROJECT_NAME, lifespan=lifespan)
 
-# ضبط الـ CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
