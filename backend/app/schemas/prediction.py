@@ -6,9 +6,13 @@ class PredictionRequest(BaseModel):
     floor_num: int
     bathroom: int
     balcony: int
-    Furnishing: str      # تأكدي من الحرف الكبير لو الموديل طالبه كدة
+    Furnishing: str
     Transaction: str
     Ownership: str
     facing: str
-    car_parking: int     # أضيفي الأعمدة الناقصة اللي ظهرت في الخطأ
+    car_parking: int
     society_grouped: str
+
+
+class PredictionResponse(BaseModel):
+    predicted_price: float

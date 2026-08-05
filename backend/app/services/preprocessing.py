@@ -1,6 +1,8 @@
 import pandas as pd
+from app.schemas.prediction import PredictionRequest
 
-def preprocess_data(data: PredictionRequest):
+
+def prepare_input_dataframe(data: PredictionRequest) -> pd.DataFrame:
     df = pd.DataFrame([{
         'location_grouped': data.location_grouped,
         'carpet_area_sqft': data.carpet_area_sqft,
