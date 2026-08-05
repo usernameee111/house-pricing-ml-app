@@ -269,5 +269,4 @@ curl -X 'POST' \
 
 ## 📸 Application Preview
 
-*(Add screenshots of your interactive prediction form and result page here)*
 
