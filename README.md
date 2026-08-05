@@ -92,7 +92,7 @@ house-price-project/
 │   ├── package-lock.json
 │   └── .env.example
 │
-├── images/                                # App UI screenshots for README
+├── images/                                
 │   ├── homepage.png
 │   └── resultpage.png
 │
@@ -100,8 +100,6 @@ house-price-project/
 │   ├── data/                              # Raw dataset storage (house_prices.csv)
 │   └── house_price_model.ipynb            # Complete EDA, cleaning, & training notebook
 │
-├── .env.example
-├── .gitignore
 └── README.md
 
 ```
