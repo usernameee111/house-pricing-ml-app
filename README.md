@@ -162,7 +162,17 @@ cd house-price-project
 
 ```
 
-### 2. Backend Configuration
+### 2. Generate and Export the Model (Required)
+
+Since the trained model file (.pkl) is excluded from Git tracking due to file size limits, you must generate it locally:
+1. Navigate to the notebooks/ directory and open the training notebook:
+```bach
+cd notebooks
+jupyter notebook house_price_model.ipynb
+
+```
+2. Run all cells from top to bottom. The notebook script is configured to automatically train the pipeline and export the model directly into backend/models/house_pricing_best_model.pkl.
+### 3. Backend Configuration
 
 ```bash
 cd backend
