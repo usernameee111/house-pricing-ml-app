@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Predictor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 { margin-top: 0; color: #333; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:disabled { background-color: #ccc; }
+        .error { color: red; margin-bottom: 15px; display: none; }
+        #result-section { display: none; text-align: center; }
+        #predicted-price { color: #28a745; font-size: 24px; font-weight: bold; }
+        .back-link { display: block; margin-top: 15px; color: #007bff; text-decoration: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="form-section">
+    <h2>Predict House Price</h2>
+    <div class="error" id="error-message"></div>
+    
+    <form id="prediction-form">
+        <label for="location">Location:</label>
+        <select id="location" required>
+            <option value="other">Loading locations...</option>
+        </select>
+
+        <label for="carpet_area_sqft">Carpet Area (sqft):</label>
+        <input type="number" id="carpet_area_sqft" required>
+
+        <label for="floor_num">Floor Number:</label>
+        <input type="number" id="floor_num" required>
+
+        <label for="bathroom">Bathrooms:</label>
+        <input type="number" id="bathroom" required>
+
+        <label for="balcony">Balconies:</label>
+        <input type="number" id="balcony" required>
+
+        <label for="furnishing">Furnishing:</label>
+        <select id="furnishing" required>
+            <option value="Unfurnished">Unfurnished</option>
+            <option value="Semi-Furnished">Semi-Furnished</option>
+            <option value="Furnished">Furnished</option>
+        </select>
+
+        <label for="transaction">Transaction:</label>
+        <select id="transaction" required>
+            <option value="Resale">Resale</option>
+            <option value="New Property">New Property</option>
+        </select>
+
+        <label for="ownership">Ownership:</label>
+        <select id="ownership" required>
+            <option value="Freehold">Freehold</option>
+            <option value="Leasehold">Leasehold</option>
+        </select>
+
+        <label for="facing">Facing:</label>
+        <select id="facing" required>
+            <option value="East">East</option>
+            <option value="North">North</option>
+            <option value="West">West</option>
+            <option value="South">South</option>
+        </select>
+
+        <button type="submit" id="submit-btn">Predict Price</button>
+    </form>
+</div>
+
+<div class="container" id="result-section">
+    <h2>Predicted Price</h2>
+    <p id="predicted-price"></p>
+    <a class="back-link" onclick="resetForm()">← Predict Another Property</a>
+</div>
+
+<script>
+    // 1. قراءة الأماكن من ملف JSON (لازم الملف يكون في نفس الفولدر)
+    // Client-side requirement: Populate location dropdown[cite: 1]
+    fetch('locations.json')
+        .then(response => response.json())
+        .then(data => {
+            const locationSelect = document.getElementById('location');
+            locationSelect.innerHTML = ''; 
+            data.forEach(loc => {
+                const option = document.createElement('option');
+                option.value = loc;
+                option.textContent = loc;
+                locationSelect.appendChild(option);
+            });
+        })
+        .catch(err => console.error('Error loading locations:', err));
+
+    // 2. معالجة الفورم عند الضغط على زر التوقع
+    document.getElementById('prediction-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const errorMsg = document.getElementById('error-message');
+        const submitBtn = document.getElementById('submit-btn');
+        const area = parseFloat(document.getElementById('carpet_area_sqft').value);
+
+        // Client-side validation: Area > 0[cite: 1]
+        if (area <= 0) {
+            errorMsg.textContent = "Area must be greater than 0 sqft.";
+            errorMsg.style.display = 'block';
+            return;
+        }
+        
+        errorMsg.style.display = 'none';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Predicting...';
+
+        // تجميع الداتا من الفورم
+        const requestData = {
+            location: document.getElementById('location').value,
+            carpet_area_sqft: area,
+            floor_num: parseInt(document.getElementById('floor_num').value),
+            bathroom: parseInt(document.getElementById('bathroom').value),
+            balcony: parseInt(document.getElementById('balcony').value),
+            furnishing: document.getElementById('furnishing').value,
+            transaction: document.getElementById('transaction').value,
+            ownership: document.getElementById('ownership').value,
+            facing: document.getElementById('facing').value
+        };
+
+        try {
+            // إرسال الطلب للباك إند
+            const response = await fetch('http://localhost:8000/predict', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(requestData)
+            });
+
+            if (!response.ok) throw new Error('API request failed');
+
+            const result = await response.json();
+            showResult(result.predicted_price);
+            
+        } catch (err) {
+            errorMsg.textContent = "API Error: Could not connect to the backend.";
+            errorMsg.style.display = 'block';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Predict Price';
+        }
+    });
+
+    // 3. عرض النتيجة بتنسيق شيك
+    // Requirement: Format price nicely (e.g., 42.5 Lac)[cite: 1]
+    function showResult(price) {
+        document.getElementById('form-section').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        
+        let formattedPrice = '';
+        if (price >= 1e7) {
+            formattedPrice = `₹ ${(price / 1e7).toFixed(2)} Cr`;
+        } else if (price >= 1e5) {
+            formattedPrice = `₹ ${(price / 1e5).toFixed(2)} Lac`;
+        } else {
+            formattedPrice = `₹ ${Math.round(price).toLocaleString()}`;
+        }
+        
+        document.getElementById('predicted-price').textContent = formattedPrice;
+    }
+
+    // 4. الرجوع للفورم
+    function resetForm() {
+        document.getElementById('result-section').style.display = 'none';
+        document.getElementById('form-section').style.display = 'block';
+        document.getElementById('prediction-form').reset();
+    }
+</script>
+
+</body>
+</html>
