@@ -1,15 +1,6 @@
-﻿import React, { useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { PredictionRequest } from '../types/prediction';
-
-const LOCATIONS = [
-  "Whitefield",
-  "Sarjapur Road",
-  "Electronic City",
-  "Kanakapura Road",
-  "Thanisandra",
-  "Yelahanka",
-  "Other"
-];
+import { fetchLocations } from '../api/locationsClient';
 
 interface Props {
   onSubmit: (data: PredictionRequest) => void;
@@ -17,8 +8,12 @@ interface Props {
 }
 
 export const PredictionForm: React.FC<Props> = ({ onSubmit, isLoading }) => {
+  const [locations, setLocations] = useState<string[]>([]);
+  const [locationsLoading, setLocationsLoading] = useState(true);
+  const [locationsError, setLocationsError] = useState('');
+
   const [formData, setFormData] = useState<PredictionRequest>({
-    location_grouped: LOCATIONS[0],
+    location_grouped: '',
     carpet_area_sqft: 1000,
     floor_num: 1,
     bathroom: 2,
@@ -28,10 +23,29 @@ export const PredictionForm: React.FC<Props> = ({ onSubmit, isLoading }) => {
     Ownership: 'Freehold',
     facing: 'East',
     car_parking: 1,
-    society_grouped: 'Other',
+    society_grouped: 'other',
   });
 
   const [error, setError] = useState<string>('');
+
+  useEffect(() => {
+    let isMounted = true;
+    fetchLocations()
+      .then((locs) => {
+        if (!isMounted) return;
+        setLocations(locs);
+        setFormData((prev) => ({ ...prev, location_grouped: locs[0] ?? '' }));
+      })
+      .catch(() => {
+        if (isMounted) setLocationsError('API Error: Could not connect to the backend.');
+      })
+      .finally(() => {
+        if (isMounted) setLocationsLoading(false);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
@@ -47,6 +61,10 @@ export const PredictionForm: React.FC<Props> = ({ onSubmit, isLoading }) => {
       setError('Carpet area must be greater than 0');
       return;
     }
+    if (!formData.location_grouped) {
+      setError('Please select a location');
+      return;
+    }
     setError('');
     onSubmit(formData);
   };
@@ -54,10 +72,17 @@ export const PredictionForm: React.FC<Props> = ({ onSubmit, isLoading }) => {
   return (
     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxWidth: '400px', margin: 'auto' }}>
       {error && <div style={{ color: 'red' }}>{error}</div>}
+      {locationsError && <div style={{ color: 'red' }}>{locationsError}</div>}
 
       <label>Location:</label>
-      <select name="location_grouped" value={formData.location_grouped} onChange={handleChange}>
-        {LOCATIONS.map((loc) => (
+      <select
+        name="location_grouped"
+        value={formData.location_grouped}
+        onChange={handleChange}
+        disabled={locationsLoading || !!locationsError}
+      >
+        {locationsLoading && <option>Loading locations...</option>}
+        {!locationsLoading && locations.map((loc) => (
           <option key={loc} value={loc}>{loc}</option>
         ))}
       </select>
@@ -73,6 +98,9 @@ export const PredictionForm: React.FC<Props> = ({ onSubmit, isLoading }) => {
 
       <label>Balconies:</label>
       <input type="number" name="balcony" value={formData.balcony} onChange={handleChange} required />
+
+      <label>Car Parking:</label>
+      <input type="number" name="car_parking" value={formData.car_parking} onChange={handleChange} required min="0" />
 
       <label>Furnishing:</label>
       <select name="Furnishing" value={formData.Furnishing} onChange={handleChange}>
@@ -101,7 +129,7 @@ export const PredictionForm: React.FC<Props> = ({ onSubmit, isLoading }) => {
         <option value="South">South</option>
       </select>
 
-      <button type="submit" disabled={isLoading} style={{ marginTop: '15px', padding: '10px', backgroundColor: '#007bff', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
+      <button type="submit" disabled={isLoading || locationsLoading} style={{ marginTop: '15px', padding: '10px', backgroundColor: '#007bff', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
         {isLoading ? 'Predicting...' : 'Predict Price'}
       </button>
     </form>
