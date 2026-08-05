@@ -270,8 +270,8 @@ curl -X 'POST' \
 ## 📸 Application Preview
  
 ### 🏠 Home Page & Prediction Form
-![Home Page](images/home.png)
+![Home Page](images/homepage.png)
 
 ### 💰 Prediction Result Page
-![Result Page](images/result.png)
+![Result Page](images/resultpage.png)
 
