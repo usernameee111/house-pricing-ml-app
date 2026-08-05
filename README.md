@@ -14,6 +14,12 @@
 
 ---
 
+<p align="center">
+  <b>Developed with ❤️ by:</b><br>
+  <b>Eng. Shams Maher Goda</b> • <b>Eng. Sherouk Mohamed Eissa</b> •
+
+---
+
 ## 🌟 Project Overview
 
 This project represents a complete, end-to-end Machine Learning lifecycle implementation—transitioning smoothly from raw, messy real estate data to a robust trained regression model, served seamlessly via a high-performance FastAPI backend, and visualized through a modern, responsive React & TypeScript frontend interface.
