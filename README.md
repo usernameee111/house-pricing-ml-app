@@ -16,7 +16,7 @@
 
 ## 🌟 Project Overview
 
-This project represents a complete, end-to-end Machine Learning lifecycle implementation—transitioning smoothly from raw, messy real estate data to a robust trained regression model, served seamlessly via a high-performance FastAPI backend, and visualized through a modern, responsive React & TypeScript frontend interface[cite: 1].
+This project represents a complete, end-to-end Machine Learning lifecycle implementation—transitioning smoothly from raw, messy real estate data to a robust trained regression model, served seamlessly via a high-performance FastAPI backend, and visualized through a modern, responsive React & TypeScript frontend interface.
 
 ---
 
@@ -86,6 +86,7 @@ house-price-project/
 │   │   ├── types/prediction.ts            # TypeScript interfaces
 │   │   ├── App.tsx                        # Router setup
 │   │   └── locations.json                 # Locations source
+|   |   
 │   ├── package.json
 │   └── .env.example
 │
@@ -131,8 +132,8 @@ house-price-project/
 
 | Model | MAE | RMSE | $R^2$ Score |
 | --- | --- | --- | --- |
-| Linear Regression (Baseline) | *Evaluated* | *Evaluated* | *Baseline* |
-| **Random Forest Regressor (Selected)** | **Optimized** | **Optimized** | **High Accuracy** |
+| Linear Regression (Baseline) | 31.5 | 65.29 | 0.7883 |
+| **Random Forest Regressor (Selected)** | 10.67 | 41.84 | 0.9130 |
 
 * **Selection Justification:** Random Forest effectively captures complex, non-linear interactions across high-cardinality categorical parameters and multi-variable structural housing features.
 
