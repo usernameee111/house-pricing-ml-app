@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/FastAPI-0.100%2B-009688?style=for-the-badge&logo=fastapi" alt="FastAPI">
   <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react" alt="React">
   <img src="https://img.shields.io/badge/TypeScript-Ready-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Scikit-Learn-Pipeline-F7931E?style=for-the-badge&logo=scikit-learn" alt="Scikit-Learn">
+  <img src="https://img.shields.io/badge/Scikit--Learn-Pipeline-F7931E?style=for-the-badge" alt="Scikit-Learn">
 </p>
 
 ---
