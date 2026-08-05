@@ -161,7 +161,21 @@ git clone https://github.com/usernameee111/house-pricing-ml-app.git
 cd house-price-project
 
 ```
+### 2. Generate the Model (Required before running backend)
+Since the trained model file (`.pkl`) is excluded from Git tracking due to file size limits, you must generate it locally:
+1. Navigate to the `notebooks/` directory and open the training notebook:
+   ```bash
+   cd notebooks
+   jupyter notebook house_price_model.ipynb
 
+```
+
+1. Run all cells from top to bottom (**Kernel -> Restart & Run All**).
+
+
+2. This will preprocess the data, train the Random Forest pipeline, and automatically save the trained model into `backend/models/house_pricing_best_model.pkl` alongside exporting the `locations.json` file.
+
+```
 ### 2. Backend Configuration
 
 ```bash
