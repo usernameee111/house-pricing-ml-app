@@ -70,9 +70,10 @@ house-price-project/
 │   │   │   ├── inference.py               # Model loading and prediction logic
 │   │   │   └── preprocessing.py           # DataFrame builder wrapper
 │   │   └── utils/logging_config.py        # Logging utility setup
-│   ├── models/house_price.pkl             # Trained Scikit-Learn Pipeline model
+│   ├── models/house_pricing_best_model.pkl # Trained Scikit-Learn Pipeline model
 │   ├── tests/test_prediction.py           # Pytest unit tests
 │   ├── requirements.txt                   # Pinned Python dependencies
+│   ├── Dockerfile                         # Backend Docker container file
 │   └── .env.example                       # Sample environment variables
 │
 ├── frontend/
@@ -86,13 +87,21 @@ house-price-project/
 │   │   ├── types/prediction.ts            # TypeScript interfaces
 │   │   ├── App.tsx                        # Router setup
 │   │   └── locations.json                 # Locations source
-|   |   
+│   ├── index.html
 │   ├── package.json
+│   ├── package-lock.json
 │   └── .env.example
 │
+├── images/                                # App UI screenshots for README
+│   ├── homepage.png
+│   └── resultpage.png
+│
 ├── notebooks/
-│   ├── data/                              # Raw dataset storage (git-ignored)
+│   ├── data/                              # Raw dataset storage (house_prices.csv)
 │   └── house_price_model.ipynb            # Complete EDA, cleaning, & training notebook
+│
+├── .env.example
+├── .gitignore
 └── README.md
 
 ```
